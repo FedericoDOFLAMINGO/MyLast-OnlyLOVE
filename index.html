@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La última del Año</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#1d1033;--ciruela:#3b1f56;--lila:#c9b2ee;--oro:#f2cd83;--leche:#f7efff;--vino:#8e2f55}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(var(--noche),var(--ciruela) 55%,var(--noche));color:var(--leche);font:500 1.3rem/1.75 "Cormorant Garamond",Georgia,serif;overflow-x:hidden;user-select:none}
+canvas{position:fixed;inset:0;pointer-events:none}
+main{position:relative;max-width:36rem;margin:auto;padding:3rem 1.4rem}
+h1,h2,.firma,.grande{font-family:"Great Vibes",cursive;font-weight:400;color:var(--oro);text-align:center;line-height:1.25}
+h1{font-size:3.3rem}h2{font-size:2.5rem;margin-bottom:1rem}
+section{margin:5rem 0;transition:opacity 1.2s,filter 1.2s}
+section.oculta{opacity:0;filter:blur(8px)}
+button{font:italic 500 1.2rem "Cormorant Garamond",serif;color:var(--noche);background:var(--oro);border:0;border-radius:2rem;padding:.7rem 1.6rem;display:block;margin:1.5rem auto;cursor:pointer}
+button:focus-visible,.est:focus-visible{outline:3px solid var(--lila)}
+#portada{position:fixed;inset:0;z-index:5;background:radial-gradient(var(--ciruela),var(--noche));display:grid;place-content:center;text-align:center;padding:1rem;transition:opacity 1s,visibility 1s}
+#portada.fuera{opacity:0;visibility:hidden}
+.sello{width:8rem;height:8rem;border-radius:50%;margin:2rem auto;background:radial-gradient(circle at 35% 30%,#c2557f,var(--vino) 65%);color:var(--oro);font:2.6rem "Great Vibes",cursive;box-shadow:0 0 0 .5rem #8e2f5566,0 0 3rem #c2557f;animation:late 1.6s infinite}
+@keyframes late{15%{transform:scale(1.1)}30%{transform:scale(1)}45%{transform:scale(1.07)}}
+svg{width:100%;touch-action:manipulation}
+.est{cursor:pointer}.est circle{fill:var(--lila);transition:.4s}.est.on circle{fill:var(--oro);filter:drop-shadow(0 0 8px var(--oro))}
+#trazo{fill:none;stroke:var(--oro);stroke-width:2}
+.nota{text-align:center;font-style:italic;color:var(--lila);min-height:5rem}
+#dias{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+#dias i{width:8px;height:8px;border-radius:50%;background:#ffffff22;transition:.4s}
+#dias i.on{background:var(--oro);box-shadow:0 0 6px var(--oro)}
+.firma{font-size:2.3rem;margin-top:2rem}
+.grande{font-size:3rem;display:none}.grande.ver{display:block;animation:late 1.6s infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.est{outline:none}.est:focus-visible circle:first-child{stroke:#fff;stroke-width:3}
+svg{overflow:visible}
+#corazon{opacity:0;transition:opacity 1.2s;transform-origin:150px 130px}
+#corazon text{fill:var(--leche);text-anchor:middle;font:italic 500 13px "Cormorant Garamond",serif}
+#corazon .af{font:34px "Great Vibes",cursive;fill:var(--oro)}
+#corazon #tiempo{font-size:16px;fill:var(--oro)}
+.borde{fill:none;stroke:var(--oro);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.5s}
+.puntitos{fill:none;stroke:var(--lila);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:0 9}
+svg.lleno #corazon{opacity:1;animation:late 2s 2.5s infinite;filter:drop-shadow(0 0 12px #ff8fb8)}
+svg.lleno .borde{stroke-dashoffset:0}
+svg.lleno #trazo{display:none}
+</style>
+</head>
+<body>
+<div id="portada">
+  <h1>Para ti, Mi Niña Hermosa</h1>
+  <p>Tu última carta del año</p>
+  <button class="sello" id="abrir" aria-label="Abrir la carta">A+F</button>
+  <p>Toca el sello</p>
+</div>
+<canvas id="cielo"></canvas>
+<audio id="musica" src="l0v3.mp3" loop></audio>
+<main>
+<section>
+  <h1>Todo es verdad</h1>
+  <p>Durante todo este año, todas y cada una de las cartas que te hice son verdad. Cada palabra era y es completamente por ti, por todo lo que me haces sentir y por todo lo que eres para mí. Hoy termina un año, un año más que estuvimos y vimos quizá no juntos en físico, pero si juntos en alma y en corazón.</p>
+</section>
+
+<section>
+  <h2>Cada día del año</h2>
+  <p>Estuve haciendo cartas porque cada día desperté amándote y queriéndote, extrañándote en cada momento. Y porqué no siempre podía decírtelo en el momento, pero siempre queria hacértelo saber, lo mucho que te quería y te quiero, y siempre quería que despertarás recordandolo.</p>
+  <button id="prender">Enciende</button>
+  <div id="dias" aria-hidden="true"></div>
+  <p class="nota" id="cuenta" aria-live="polite">Una luz por cada día.</p>
+</section>
+
+<section>
+  <h2>Solamente a ti</h2>
+  <p>Eres para mí todo lo que desearé y querré durante toda mi vida. En cada despertar te AMO a ti y solamente a ti, porque mi corazón, mi alma y mi ser están hechos y moldeados para amarte solo a ti, para pertenecerte completamente.</p>
+</section>
+
+<section>
+  <h2>Como la primera vez</h2>
+  <p>Cada vez que te miro vuelve a ser como la primera vez que te miré: bella, resplandeciente, brillante, hermosa, perfecta y única. Sigo teniendo nervios cada vez que te miro y cada vez que estoy contigo, porque para mí eres la mujer más perfecta e increíble que ha existido y existirá.</p>
+</section>
+
+<section>
+  <h2>Todo lo que eres</h2>
+  <p>En ti veo toda la elegancia, la inteligencia, la sabiduría, la dedicación y todo el esfuerzo que tienes, todo lo que has hecho, todo a lo que te has dedicado y en lo que te has convertido. Eres fuerte, eres inteligente, eres dedicada, eres única. AMO todo lo que eres y amaré todo lo que seas y hagas.</p>
+</section>
+
+<section>
+  <h2>Mi constelación</h2>
+  <p>Todo tu cuerpo es escultural para mí, como una constelación única y espectacular que no me canso nunca de admirar.</p>
+  <p class="nota">Toca las estrellas, una por una.</p>
+  <svg id="constelacion" viewBox="0 0 300 260">
+    <defs><radialGradient id="relleno" cy="45%" r="65%"><stop offset="0" stop-color="#c2557f"/><stop offset="1" stop-color="#4a1c55"/></radialGradient></defs>
+    <g id="corazon">
+      <path d="M150,75 C175,20 285,12 276,105 C270,165 205,190 150,238 C95,190 30,165 24,105 C15,12 125,20 150,75Z" fill="url(#relleno)"/>
+      <path class="borde" pathLength="1" d="M150,75 C175,20 285,12 276,105 C270,165 205,190 150,238 C95,190 30,165 24,105 C15,12 125,20 150,75Z"/>
+      <path class="puntitos" d="M150,75 C175,20 285,12 276,105 C270,165 205,190 150,238 C95,190 30,165 24,105 C15,12 125,20 150,75Z" transform="translate(150 130) scale(.91) translate(-150 -130)"/>
+      <text class="af" x="150" y="124">A + F</text>
+      <text x="150" y="147">juntos desde hace</text>
+      <text id="tiempo" x="150" y="167"></text>
+      <text id="reloj" x="150" y="185"></text>
+    </g>
+    <polyline id="trazo"/></svg>
+  <p class="nota" id="frase" aria-live="polite"></p>
+  <p>Eres como una adicción que me obsesiona cada vez más. Aunque no te mire, te imagino y te pienso; no te saco de mi mente ni de mi alma.</p>
+</section>
+
+<section style="text-align:center">
+  <h2>Y el año que viene también, Hoy termina el año, pero mi amor y mis ganas de recordarte siempre cuanto te amo no, nunca terminarán ni serán menos, y el amarte y hacerte sentir querida tampoco terminan ni hoy ni en un futuro próximo o lejano, estás siempre en mí.</h2>
+  <button id="final">Cerrar año</button>
+  <p class="grande" id="amor">TE AMODORO Y TE QUIERO SIEMPREEE</p>
+  <p class="firma">Tu Latoso, FER</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cielo'),x=cv.getContext('2d');
+let W,H,chispas=[];
+const medir=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};medir();onresize=medir;
+const fondo=Array.from({length:110},()=>[Math.random(),Math.random(),Math.random()*1.6+.3,Math.random()*6]);
+function pintar(t){
+  x.clearRect(0,0,W,H);x.fillStyle='#f7efff';
+  for(const[a,b,r,f]of fondo){x.globalAlpha=.25+.35*Math.abs(Math.sin(t/900+f));x.beginPath();x.arc(a*W,b*H,r,0,7);x.fill()}
+  chispas=chispas.filter(p=>p.v>0);
+  for(const p of chispas){p.x+=p.dx;p.y+=p.dy;p.dy+=.04;p.v-=.012;x.globalAlpha=Math.max(p.v,0);x.fillStyle=p.c;x.font=p.s+'px serif';x.fillText(p.t,p.x,p.y)}
+  x.globalAlpha=1;requestAnimationFrame(pintar);
+}
+requestAnimationFrame(pintar);
+function estallar(px,py,n=40){
+  for(let i=0;i<n;i++){const a=Math.random()*7,v=Math.random()*4+1;
+    chispas.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v-1,v:1,s:10+Math.random()*16,t:i%2?'♥':'✦',c:['#f2cd83','#c9b2ee','#ff8fb8'][i%3]})}
+}
+addEventListener('pointerdown',e=>estallar(e.clientX,e.clientY,6));
+
+const secciones=document.querySelectorAll('section');
+const obs=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)e.target.classList.remove('oculta')}),{threshold:.15});
+secciones.forEach(s=>{s.classList.add('oculta');obs.observe(s)});
+
+$('abrir').onclick=()=>{$('portada').classList.add('fuera');$('musica').play().catch(()=>{});estallar(W/2,H/2,90)};
+
+const dias=Array.from({length:365},()=>$('dias').appendChild(document.createElement('i')));
+$('prender').onclick=function(){
+  this.disabled=true;let n=0;
+  const t=setInterval(()=>{
+    for(let k=0;k<3&&n<365;k++)dias[n++].classList.add('on');
+    $('cuenta').textContent='Día '+n+': te amé.';
+    if(n===365){clearInterval(t);$('cuenta').textContent='365 días, y en todos fuiste tú.'}
+  },30);
+};
+
+const puntos=[[150,75],[205,30],[268,55],[272,120],[150,235],[28,120],[32,55],[95,30]];
+const frases=['Bella','Resplandeciente','Brillante','Hermosa','Perfecta','Única','Mi todo','Mi amor'];
+const svg=$('constelacion'),NS='http://www.w3.org/2000/svg';let vistas=[];
+puntos.forEach(([a,b],i)=>{
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','est');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Estrella '+(i+1));
+  g.innerHTML=`<circle cx="${a}" cy="${b}" r="9"/><circle cx="${a}" cy="${b}" r="22" style="fill:transparent;filter:none"/>`;
+  const tocar=()=>{
+    $('frase').textContent=frases[i];
+    if(vistas.includes(i))return;
+    vistas.push(i);g.classList.add('on');
+    const fin=vistas.length===puntos.length;
+    const orden=fin?[...puntos,puntos[0]]:vistas.map(j=>puntos[j]);
+    $('trazo').setAttribute('points',orden.join(' '));
+    if(fin){svg.classList.add('lleno');$('frase').textContent='Todas juntas forman mi corazón, y es tuyo.';const r=svg.getBoundingClientRect();estallar(r.x+r.width/2,r.y+r.height/2,100)}
+  };
+  g.onclick=tocar;g.onkeydown=e=>{if(e.key==='Enter')tocar()};
+  svg.appendChild(g);
+});
+
+function contar(){
+  const n=new Date();
+  let meses=(n.getFullYear()-2025)*12+n.getMonth()-10;
+  const a=Math.floor(meses/12),m=meses%12,d=n.getDate()-1;
+  const pl=(v,u,us)=>v+' '+(v===1?u:us);
+  $('tiempo').textContent=pl(a,'año','años')+', '+pl(m,'mes','meses')+' y '+pl(d,'día','días');
+  $('reloj').textContent=n.getHours()+' h '+n.getMinutes()+' min '+n.getSeconds()+' s';
+}
+contar();setInterval(contar,1000);
+
+$('final').onclick=()=>{
+  $('amor').classList.add('ver');
+  let n=0;const t=setInterval(()=>{estallar(Math.random()*W,Math.random()*H*.6,55);if(++n>11)clearInterval(t)},350);
+};
+</script>
+</body>
+</html>
